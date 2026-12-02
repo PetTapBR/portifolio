@@ -1,3 +1,5 @@
+import { applyCareerCopy } from "./careerCopy.js";
+
 export const LANGUAGES = Object.freeze({
   ptBR: "pt-BR",
   enUS: "en-US",
@@ -342,13 +344,13 @@ const portfolioByLanguage = {
             solution:
               "Desenvolvimento de uma ferramenta de lançamento inteligente que interpreta automaticamente o texto enviado pelo cliente. O operador apenas copia e cola a mensagem do WhatsApp, e o sistema identifica os produtos, converte as quantidades para o formato correto e registra o pedido diretamente na planilha do cliente.",
             result:
-              "Redução drástica do tempo de lançamento de pedidos, eliminação de erros de digitação e padronização do processo de cadastro, mesmo para clientes que não utilizam o portal de pedidos.",
+              "Registro de pedidos a partir do texto do cliente, reduzindo etapas de digitação manual.",
             image: "/images/painel-ia/case-04.png",
           },
         ],
         highlight: {
           title: "Diferencial",
-          text: "Com esta estrutura, o visitante entende que além de produtos próprios você também entrega soluções reais para clientes, aumentando credibilidade e autoridade técnica.",
+          text: "Automações desenvolvidas a partir de necessidades reais de pedidos, planilhas e logística.",
         },
         technologies: [
           "Google Apps Script",
@@ -762,13 +764,13 @@ const portfolioByLanguage = {
             solution:
               "Development of an intelligent order-entry tool that automatically interprets customer text. The operator only copies and pastes the WhatsApp message, and the system identifies products, converts quantities to the correct format, and records the order directly in the customer's spreadsheet.",
             result:
-              "Dramatic reduction in order-entry time, elimination of typing errors, and standardized registration workflow, even for customers who do not use the ordering portal.",
+              "Order entry from customer text, reducing manual typing steps.",
             image: "/images/painel-ia/case-04.png",
           },
         ],
         highlight: {
           title: "Differential",
-          text: "This structure shows visitors that beyond proprietary products, you also deliver real client solutions with execution depth and technical consistency.",
+          text: "Automations built around real needs in orders, spreadsheets and logistics.",
         },
         technologies: [
           "Google Apps Script",
@@ -1036,7 +1038,7 @@ spanishData.cases.painelIa.clientCases = [
   ["Empresa A - Distribuidora regional de frutas y verduras", "Envío manual de pedidos por WhatsApp, con búsqueda de contactos y revisión de productos y cantidades.", "Sistema integrado con Google Sheets que automatiza el envío de pedidos a proveedores por WhatsApp.", "Proceso más rápido, estandarizado y con menos errores operativos."],
   ["Empresa B - Distribuidora regional de frutas y verduras", "Control manual de pedidos y poca visibilidad de las compras anteriores.", "Portal de pedidos en línea integrado con Google Sheets, con enlaces personalizados e historial en tiempo real.", "Proceso digitalizado, atención más ágil, menos retrabajo y mejor relación con los clientes."],
   ["Empresa C - Distribuidora regional de frutas y verduras", "La planificación manual de rutas aumentaba el tiempo operativo y el riesgo de errores.", "Sistema web que agrupa artículos por ruta y camión, calcula cajas por proveedor y genera un PDF para los conductores.", "Rutas organizadas con mayor rapidez, menos retrabajo e información logística estandarizada."],
-  ["Empresa D - Distribuidora regional de frutas y verduras", "Los pedidos por texto exigían identificar productos y registrar manualmente cada artículo.", "Herramienta inteligente que interpreta el mensaje de WhatsApp, identifica productos, convierte cantidades y registra el pedido.", "Reducción drástica del tiempo, eliminación de errores de digitación y proceso estandarizado."],
+  ["Empresa D - Distribuidora regional de frutas y verduras", "Los pedidos por texto exigían identificar productos y registrar manualmente cada artículo.", "Herramienta inteligente que interpreta el mensaje de WhatsApp, identifica productos, convierte cantidades y registra el pedido.", "Registro de pedidos a partir del texto del cliente, reduciendo pasos manuales."],
 ].map(([name, problem, solution, result], index) => ({ name, problem, solution, result, image: `/images/painel-ia/case-0${index + 1}.png` }));
 
 Object.values(spanishData.cases).forEach((projectCase) => {
@@ -1046,6 +1048,8 @@ Object.values(spanishData.cases).forEach((projectCase) => {
 });
 
 portfolioByLanguage[LANGUAGES.esES] = spanishData;
+
+Object.entries(portfolioByLanguage).forEach(([language, data]) => applyCareerCopy(data, language));
 
 export function getPortfolioData(language) {
   return portfolioByLanguage[language] ?? portfolioByLanguage[DEFAULT_LANGUAGE];

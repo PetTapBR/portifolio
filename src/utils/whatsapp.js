@@ -1,4 +1,4 @@
-const WHATSAPP_NUMBER = "5522988472248";
+const WHATSAPP_NUMBER = "34661259231";
 
 const messagesByLanguage = {
   "pt-BR": {

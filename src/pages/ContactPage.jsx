@@ -14,6 +14,8 @@ function ContactPage() {
         <h3>{contactPage.title}</h3>
       </div>
       <p className="case-text">{contactPage.description}</p>
+      <p className="profile-location">{contactPage.location}</p>
+      <p className="case-text">{contactPage.languages}</p>
       <div className="contact-page-actions">
         <a className="btn btn-primary" href="mailto:rodrigomramos18@gmail.com">
           rodrigomramos18@gmail.com
@@ -21,7 +23,10 @@ function ContactPage() {
         <a className="btn btn-ghost" href={whatsappUrl} target="_blank" rel="noreferrer">
           WhatsApp
         </a>
+        <a className="btn btn-ghost" href="https://www.linkedin.com/in/rodrigo-ramos-048383b4/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a className="btn btn-ghost" href={contactPage.cvUrl} download>{contactPage.cvLabel}</a>
       </div>
+      <p className="case-text">+34 661 25 92 31</p>
     </section>
   );
 }

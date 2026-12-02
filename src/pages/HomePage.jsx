@@ -19,6 +19,8 @@ function HomePage() {
           <h1>{home.name}</h1>
           <h2>{home.title}</h2>
           <p className="subtitle">{home.subtitle}</p>
+          <p className="profile-location">{home.location}</p>
+          <p className="availability">{home.availability}</p>
           <div className="hero-actions">
             <Link className="btn btn-primary" to="/projetos">
               {home.projectsCta}
@@ -30,6 +32,9 @@ function HomePage() {
               rel="noreferrer"
             >
               {home.contactCta}
+            </a>
+            <a className="btn btn-ghost" href={home.cvUrl} download>
+              {home.cvLabel}
             </a>
           </div>
         </div>
